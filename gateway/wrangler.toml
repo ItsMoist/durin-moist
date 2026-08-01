@@ -1,9 +1,22 @@
-name = "durin-gateway"
+name = "moistgateway"
 main = "./src/index.ts"
 compatibility_date = "2026-07-08"
 preview_urls = false
 keep_vars = true
+routes = [
+  { pattern = "gateway.moistbandz.com/*", zone_name = "moistbandz.com" }
+]
+
+[secrets]
+required = ["DRPC_API_KEY", "SIGNER_PRIVATE_KEY"]
 
 [observability]
 enabled = true
 head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+[observability.traces]
+enabled = true

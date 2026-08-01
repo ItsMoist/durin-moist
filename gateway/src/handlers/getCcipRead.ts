@@ -15,6 +15,8 @@ import { handleQuery } from '../ccip-read/query'
 import { resolverAbi } from '../ccip-read/utils'
 import { type Env, envVar } from '../env'
 
+type QueryHandler = typeof handleQuery
+
 const schema = z.object({
   sender: z.string().refine((data) => isAddress(data)),
   data: z.string().refine((data) => isHex(data)),
@@ -23,7 +25,8 @@ const schema = z.object({
 // Implements ERC-3668
 export const getCcipRead = async (
   req: HonoRequest,
-  env: Env
+  env: Env,
+  query: QueryHandler = handleQuery
 ): Promise<Response> => {
   const safeParse = schema.safeParse(req.param())
 
@@ -41,7 +44,7 @@ export const getCcipRead = async (
     data: data,
   })
 
-  const result = await handleQuery({
+  const result = await query({
     dnsEncodedName: decodedStuffedResolveCall.args[0],
     encodedResolveCall: decodedStuffedResolveCall.args[1] as Hex,
     targetChainId: decodedStuffedResolveCall.args[2],

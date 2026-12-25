@@ -83,24 +83,23 @@ export async function handleQuery({
     return '0x' as const
   }
 
-  const DRPC_API_KEY = envVar('DRPC_API_KEY', env)
+  const rpcUrl =
+    // World subsidizes RPC usage, so we'll use those endpoints for mainnet and testnet
+    chain.id === worldchainSepolia.id
+      ? 'https://worldchain-sepolia.g.alchemy.com/public'
+      : chain.id === worldchain.id
+        ? 'https://worldchain-mainnet.g.alchemy.com/public'
+        : chain.id === arcMainnet.id ||
+            chain.id === hyperEvm.id ||
+            chain.id === robinhoodMainnet.id
+          ? chain.rpcUrls.default.http[0]
+          : chain.id === arcTestnet.id
+            ? `https://lb.drpc.live/arc-testnet/${envVar('DRPC_API_KEY', env)}`
+            : drpc(chain.id, envVar('DRPC_API_KEY', env))
 
   const l2Client = createPublicClient({
     chain,
-    transport: http(
-      // World subsidizes RPC usage, so we'll use those endpoints for mainnet and testnet
-      chain.id === worldchainSepolia.id
-        ? 'https://worldchain-sepolia.g.alchemy.com/public'
-        : chain.id === worldchain.id
-          ? 'https://worldchain-mainnet.g.alchemy.com/public'
-          : chain.id === arcTestnet.id
-            ? `https://lb.drpc.live/arc-testnet/${DRPC_API_KEY}`
-            : chain.id === arcMainnet.id ||
-                chain.id === hyperEvm.id ||
-                chain.id === robinhoodMainnet.id
-              ? chain.rpcUrls.default.http[0]
-              : drpc(chain.id, DRPC_API_KEY)
-    ),
+    transport: http(rpcUrl),
   })
 
   console.log({

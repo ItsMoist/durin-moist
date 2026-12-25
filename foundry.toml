@@ -40,6 +40,9 @@ polygon = "https://polygon-bor-rpc.publicnode.com"
 polygon-amoy = "https://polygon-amoy-bor-rpc.publicnode.com"
 worldchain = "https://worldchain.drpc.org"
 worldchain-sepolia = "https://worldchain-sepolia.drpc.org"
+arc = "https://rpc.mainnet.arc.io"
+hyperevm = "https://rpc.hyperliquid.xyz/evm"
+robinhood = "https://rpc.mainnet.chain.robinhood.com"
 
 [fuzz]
 # The amount of fuzz runs to perform for each fuzz test case. 
